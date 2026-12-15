@@ -1,0 +1,8 @@
+# The photos live in R2 and are served by the Worker from /img/*. They sit in
+# public/images only because that is where the fetch script writes them, so they
+# are kept out of the static asset upload. index.json is NOT excluded: the room
+# reads it through the ASSETS binding.
+images/*.jpg
+images/*.jpeg
+images/*.png
+images/*.webp

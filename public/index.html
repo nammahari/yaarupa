@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yaarupa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&family=Mukta+Malar:wght@700&display=swap">
+<style>
+:root {
+  --bg: #2a0a12;
+  --bg2: #3d0f1b;
+  --ink: #fff4dc;
+  --muted: #d9a9a0;
+  --gold: #ffc23d;
+  --rose: #ff5e6c;
+  --green: #4fd18b;
+  --line: #5a2030;
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --body: "Manrope", system-ui, -apple-system, sans-serif;
+  --tamil: "Mukta Malar", "Noto Sans Tamil", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(120% 80% at 50% 0%, var(--bg2), var(--bg) 70%);
+  color: var(--ink);
+  font: 500 16px/1.5 var(--body);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none; user-select: none;
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+button:disabled { opacity: .4; cursor: default; }
+
+.screen {
+  min-height: 100%;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+.brand { font: 400 22px/1 var(--display); letter-spacing: .04em; color: var(--gold); text-transform: uppercase; }
+.brand small { font: 700 15px var(--tamil); color: var(--muted); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.code { font: 400 20px var(--display); letter-spacing: .2em; color: var(--ink); }
+h1 { font: 400 clamp(36px, 11vw, 64px)/1 var(--display); text-transform: uppercase; margin: 0; }
+p.lede { color: var(--muted); margin: 0; }
+
+.big {
+  width: 100%; padding: 18px; border-radius: 14px;
+  background: var(--gold); color: var(--bg);
+  font: 800 18px var(--body); text-transform: uppercase; letter-spacing: .06em;
+}
+.ghost { border: 2px solid var(--line); border-radius: 14px; padding: 16px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+input {
+  width: 100%; padding: 16px; border-radius: 14px;
+  border: 2px solid var(--line); background: #00000033; color: var(--ink);
+  font: 700 18px var(--body);
+}
+input.codeinput { font: 400 32px var(--display); letter-spacing: .3em; text-align: center; text-transform: uppercase; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+.spacer { flex: 1; }
+.err { color: var(--rose); font-weight: 700; min-height: 22px; }
+
+/* Lobby */
+.players { display: flex; flex-direction: column; gap: 8px; }
+.player {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+}
+.player .nm { font-weight: 800; flex: 1; }
+.player .sc { font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 800; }
+.player.off { opacity: .45; }
+.pill { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--bg); background: var(--gold); padding: 3px 8px; border-radius: 999px; }
+.pill.done { background: var(--green); }
+label.set { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-weight: 700; }
+label.set input { width: 90px; text-align: center; padding: 10px; }
+
+/* Memorise */
+.count { font: 400 clamp(56px, 18vw, 96px)/1 var(--display); color: var(--gold); text-align: center; font-variant-numeric: tabular-nums; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.card { border-radius: 14px; overflow: hidden; background: var(--ink); color: var(--bg); display: flex; flex-direction: column; }
+.card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top center; background: var(--line); display: block; }
+.card .who { padding: 8px 10px 10px; }
+.card .for { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a4a58; }
+.card .is { font: 400 20px/1.1 var(--display); text-transform: uppercase; }
+.card .cat { font-size: 11px; color: #8a4a58; font-weight: 700; }
+
+/* Play */
+.down { text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; flex: 1; }
+.down .em { font: 400 clamp(40px, 13vw, 72px)/1 var(--display); text-transform: uppercase; color: var(--gold); }
+.mine { border: 2px solid var(--green); border-radius: 14px; padding: 14px; text-align: center; }
+.mine .is { font: 400 28px/1.05 var(--display); text-transform: uppercase; color: var(--green); }
+dialog {
+  border: 0; border-radius: 16px; padding: 16px; width: min(92vw, 420px);
+  background: var(--bg2); color: var(--ink);
+}
+dialog::backdrop { background: #000000aa; }
+dialog h2 { font: 400 24px var(--display); text-transform: uppercase; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+
+<!-- Home -->
+<section class="screen" id="s-home">
+  <div class="top"><div class="brand">Yaarupa<small>யாருப்பா?</small></div></div>
+  <div class="spacer"></div>
+  <h1>Who am<br>I?</h1>
+  <p class="lede">Everyone sees who the others are. Memorise them, put the phone down, and talk it out.</p>
+  <div class="spacer"></div>
+  <input id="name" placeholder="Your name" maxlength="20" autocomplete="nickname">
+  <button class="big" id="create">Create a room</button>
+  <div class="row">
+    <input class="codeinput" id="joincode" placeholder="CODE" maxlength="4" inputmode="latin" autocapitalize="characters">
+    <button class="ghost" id="join">Join</button>
+  </div>
+  <div class="err" id="homeerr"></div>
+</section>
+
+<!-- Lobby -->
+<section class="screen" id="s-lobby" hidden>
+  <div class="top">
+    <div class="brand">Yaarupa</div>
+    <div class="code" id="lobbycode"></div>
+  </div>
+  <p class="lede" id="lobbyhint"></p>
+  <div class="players" id="lobbyplayers"></div>
+  <label class="set" id="timeset">
+    Seconds to memorise
+    <input id="secs" type="number" min="10" max="120" step="5" value="30">
+  </label>
+  <div class="spacer"></div>
+  <button class="big" id="start">Start round</button>
+  <div class="err" id="lobbyerr"></div>
+</section>
+
+<!-- Memorise -->
+<section class="screen" id="s-memorise" hidden>
+  <div class="count" id="count">30</div>
+  <p class="lede" style="text-align:center">Remember who everyone else is</p>
+  <div class="cards" id="cards"></div>
+  <div class="spacer"></div>
+  <button class="ghost" id="skipmem" hidden>Everyone's ready</button>
+</section>
+
+<!-- Play -->
+<section class="screen" id="s-play" hidden>
+  <div class="top">
+    <div class="brand">Round <span id="roundno"></span></div>
+    <div class="code" id="playcode"></div>
+  </div>
+  <div class="mine" id="mine" hidden>
+    <div class="lede">You were</div>
+    <div class="is" id="mineis"></div>
+  </div>
+  <div class="down" id="downmsg">
+    <div class="em">Phones down</div>
+    <p class="lede">Ask away. Tap below when someone gets it.</p>
+  </div>
+  <div class="players" id="playplayers"></div>
+  <button class="ghost" id="peek">Peek (3s)</button>
+  <button class="big" id="whoguessed">Add who guessed it</button>
+  <button class="ghost" id="nextround">Next round</button>
+</section>
+
+<dialog id="pickdlg">
+  <h2>Who guessed it?</h2>
+  <div class="players" id="pickers"></div>
+  <button class="ghost" id="pickclose" style="margin-top:12px">Cancel</button>
+</dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+let me = store.get("clientId", null);
+if (!me) { me = crypto.randomUUID(); store.set("clientId", me); }
+
+let ws = null, state = null, code = null, ticker = null, peekUntil = 0;
+
+function show(id) {
+  for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== id;
+}
+
+function connect(roomCode, name) {
+  code = roomCode.toUpperCase();
+  store.set("name", name);
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  const url = `${proto}://${location.host}/api/room/${code}/ws?id=${encodeURIComponent(me)}&name=${encodeURIComponent(name)}`;
+  ws = new WebSocket(url);
+
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    if (msg.type === "state") { state = msg; render(); }
+  };
+  ws.onclose = (e) => {
+    if (e.code === 4001) {
+      $("homeerr").textContent = "That game has already started.";
+      show("s-home");
+      return;
+    }
+    // Phones sleep constantly at a party, so reconnect quietly.
+    if (code) setTimeout(() => connect(code, store.get("name", name)), 1200);
+  };
+  ws.onerror = () => { $("homeerr").textContent = "Could not reach the room."; };
+}
+
+function send(msg) {
+  if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(msg));
+}
+
+function playerRow(p, extra) {
+  const el = document.createElement("div");
+  el.className = "player" + (p.connected ? "" : " off");
+  el.innerHTML = `<span class="nm"></span>${extra || ""}<span class="sc">${p.score}</span>`;
+  el.querySelector(".nm").textContent = p.name + (p.id === state.you ? " (you)" : "");
+  return el;
+}
+
+function render() {
+  if (!state) return;
+  const isHost = state.you === state.host;
+
+  if (state.phase === "lobby") {
+    show("s-lobby");
+    $("lobbycode").textContent = code;
+    $("lobbyhint").textContent = isHost
+      ? "Share the code. Start when everyone is in."
+      : "Waiting for the moderator to start.";
+    const list = $("lobbyplayers");
+    list.innerHTML = "";
+    for (const p of state.players) {
+      list.appendChild(playerRow(p, p.id === state.host ? '<span class="pill">Mod</span>' : ""));
+    }
+    $("timeset").hidden = !isHost;
+    $("secs").value = state.memoriseSeconds;
+    $("start").hidden = !isHost;
+    $("start").disabled = state.players.filter((p) => p.connected).length < 2;
+    $("lobbyerr").textContent =
+      state.players.filter((p) => p.connected).length < 2 ? "Need at least two players." : "";
+    return;
+  }
+
+  if (state.phase === "memorise") {
+    show("s-memorise");
+    renderCards();
+    $("skipmem").hidden = !isHost;
+    startTicker();
+    return;
+  }
+
+  show("s-play");
+  $("roundno").textContent = state.round;
+  $("playcode").textContent = code;
+  $("mine").hidden = !state.mine;
+  if (state.mine) $("mineis").textContent = state.mine.name;
+
+  const list = $("playplayers");
+  list.innerHTML = "";
+  for (const p of state.players) {
+    list.appendChild(playerRow(p, p.guessed ? '<span class="pill done">Got it</span>' : ""));
+  }
+  $("whoguessed").hidden = !isHost;
+  $("nextround").hidden = !isHost;
+  $("whoguessed").disabled = state.players.every((p) => p.guessed || !p.connected);
+  $("peek").hidden = state.cards.length === 0;
+}
+
+function renderCards() {
+  const el = $("cards");
+  el.innerHTML = "";
+  for (const c of state.cards) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      `<img loading="eager" alt="">` +
+      `<div class="who"><div class="for"></div><div class="is"></div><div class="cat"></div></div>`;
+    card.querySelector("img").src = `/img/${c.image}`;
+    card.querySelector(".for").textContent = c.player + " is";
+    card.querySelector(".is").textContent = c.name;
+    card.querySelector(".cat").textContent = c.category;
+    el.appendChild(card);
+  }
+}
+
+function startTicker() {
+  clearInterval(ticker);
+  const tick = () => {
+    if (!state || !state.endsAt) return;
+    const left = Math.max(0, Math.ceil((state.endsAt - Date.now()) / 1000));
+    $("count").textContent = left;
+    if (left === 0) clearInterval(ticker);
+  };
+  tick();
+  ticker = setInterval(tick, 200);
+}
+
+$("create").onclick = async () => {
+  const name = $("name").value.trim();
+  if (!name) { $("homeerr").textContent = "Enter your name first."; return; }
+  $("homeerr").textContent = "";
+  const res = await fetch("/api/room", { method: "POST" });
+  const { code: newCode } = await res.json();
+  connect(newCode, name);
+};
+
+$("join").onclick = () => {
+  const name = $("name").value.trim();
+  const c = $("joincode").value.trim().toUpperCase();
+  if (!name) { $("homeerr").textContent = "Enter your name first."; return; }
+  if (c.length !== 4) { $("homeerr").textContent = "A room code is four characters."; return; }
+  $("homeerr").textContent = "";
+  connect(c, name);
+};
+
+$("secs").onchange = () => send({ type: "settings", memoriseSeconds: Number($("secs").value) });
+$("start").onclick = () => send({ type: "start" });
+$("skipmem").onclick = () => send({ type: "reveal" });
+$("nextround").onclick = () => send({ type: "next" });
+
+$("whoguessed").onclick = () => {
+  const list = $("pickers");
+  list.innerHTML = "";
+  for (const p of state.players.filter((x) => x.connected && !x.guessed)) {
+    const b = document.createElement("button");
+    b.className = "player";
+    b.style.width = "100%";
+    b.innerHTML = `<span class="nm"></span>`;
+    b.querySelector(".nm").textContent = p.name;
+    b.onclick = () => { send({ type: "guessed", id: p.id }); $("pickdlg").close(); };
+    list.appendChild(b);
+  }
+  $("pickdlg").showModal();
+};
+$("pickclose").onclick = () => $("pickdlg").close();
+
+// The cards are already in memory and never include your own, so peeking is
+// safe to do entirely on the client.
+$("peek").onclick = () => {
+  peekUntil = Date.now() + 3000;
+  renderCards();
+  $("cards").hidden = false;
+  $("downmsg").hidden = true;
+  $("s-play").insertBefore($("cards"), $("playplayers"));
+  const stop = setInterval(() => {
+    if (Date.now() >= peekUntil) {
+      clearInterval(stop);
+      $("cards").hidden = true;
+      $("downmsg").hidden = false;
+      $("s-memorise").appendChild($("cards"));
+    }
+  }, 100);
+};
+
+$("name").value = store.get("name", "");
+show("s-home");
+</script>
+</body>
+</html>
