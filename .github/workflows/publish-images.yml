@@ -31,24 +31,36 @@ jobs:
 
       - run: npm ci
 
-      - name: Resolve photos for every name
+      # Only names that have no photo yet, so an edit adding one name does not
+      # re-resolve and re-download all 539.
+      - name: Find names with no photo yet
         run: |
           node -e '
             const fs=require("fs"),path=require("path");
             const dir="public/decks", out={};
+            let have={};
+            try { have=JSON.parse(fs.readFileSync("public/images/index.json","utf8")); } catch {}
             for (const f of fs.readdirSync(dir)) {
               if (f==="index.json" || !f.endsWith(".json")) continue;
               const d=JSON.parse(fs.readFileSync(path.join(dir,f),"utf8"));
-              for (const [cat,names] of Object.entries(d.categories)) out[`${d.id} / ${cat}`]=names;
+              for (const [cat,names] of Object.entries(d.categories)) {
+                const missing=names.filter(n=>!have[n]);
+                if (missing.length) out[`${d.id} / ${cat}`]=missing;
+              }
             }
             fs.writeFileSync("deck-names.json", JSON.stringify(out,null,2));
+            console.log(Object.values(out).flat().length+" names need a photo");
           '
-          node scripts/check-images.js deck-names.json photo-report.json
+          echo "pending=$(node -e 'const n=require("./deck-names.json");console.log(Object.values(n).flat().length)')" >> "$GITHUB_ENV"
 
-      - name: Download photos and rebuild credits
-        run: node scripts/fetch-images.js photo-report.json 480
+      - name: Resolve and download those photos
+        if: env.pending != '0'
+        run: |
+          node scripts/check-images.js deck-names.json photo-report.json
+          node scripts/fetch-images.js photo-report.json 480
 
       - name: Upload to R2
+        if: env.pending != '0'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -6,7 +6,10 @@
 
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const { UA, api, chunk, slug, sleep, normFile } = require("./wiki.js");
+const { api, fetchRetry, chunk, slug, sleep, normFile } = require("./wiki.js");
+
+// Shared CI addresses are throttled far harder than a home connection.
+const PACE = Number(process.env.FETCH_PACE_MS) || (process.env.CI ? 700 : 150);
 
 const OUT_DIR = path.join(__dirname, "..", "public", "images");
 const INDEX = path.join(OUT_DIR, "index.json");
@@ -42,8 +45,7 @@ async function thumbs(files, width) {
 }
 
 async function download(url, dest) {
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
-  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  const res = await fetchRetry(url);
   await fs.writeFile(dest, Buffer.from(await res.arrayBuffer()));
 }
 
@@ -67,7 +69,14 @@ async function main() {
   const meta = await thumbs([...new Set(wanted.values())], width);
   await fs.mkdir(OUT_DIR, { recursive: true });
 
-  const index = {};
+  // Merged, not replaced, so CI can fetch only the names a change adds instead
+  // of pulling all 539 photos again on every deck edit.
+  let index = {};
+  try {
+    index = JSON.parse(await fs.readFile(INDEX, "utf8"));
+  } catch {
+    // First run.
+  }
   const taken = new Map();
   let fetched = 0;
   let skipped = 0;
@@ -93,7 +102,7 @@ async function main() {
       await download(m.url, dest);
       fetched++;
       process.stdout.write(`\r${fetched} downloaded  `);
-      await sleep(150);
+      await sleep(PACE);
     }
 
     index[name] = {
