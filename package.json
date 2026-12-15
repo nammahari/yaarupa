@@ -5,6 +5,7 @@
   "description": "Yaar Ivar - a free, open-source forehead guessing party game",
   "license": "AGPL-3.0-or-later",
   "scripts": {
+    "check-decks": "node scripts/check-decks.js",
     "check-images": "node scripts/check-images.js",
     "fetch-images": "node scripts/fetch-images.js",
     "validate": "node scripts/validate-people.js",

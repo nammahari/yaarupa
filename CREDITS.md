@@ -207,6 +207,7 @@ derivative work: Beao | Public domain |
 | [Kareena Kapoor](https://commons.wikimedia.org/wiki/File:Kareena_Kapoor_Khan_in_2023_(1)_(cropped).jpg) | Bollywood Hungama | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | [Karthi](https://commons.wikimedia.org/wiki/File:Karthi_Sivakumar_at_Nenjil_Thunivirunthal_Audio_Launch_(cropped).jpg) | Sriram Narasimhan Silverscreen Media Inc. (https://silverscreen.in) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Karthik](https://commons.wikimedia.org/wiki/File:Navarasa_nayagan_karthik_(cropped).jpg) | Actorkarthik | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Karthik (singer)](https://commons.wikimedia.org/wiki/File:Karthi_rev.JPG) | Alanhadley | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | [Karthik Subbaraj](https://commons.wikimedia.org/wiki/File:Karthik_Subbaraj_at_Iraivi_Press_Meet.jpg) | Silverscreen Media Inc. (https://silverscreen.in) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Kartik Aaryan](https://commons.wikimedia.org/wiki/File:Kartik_Aaryan_at_the_Red_Sea_International_Film_Festival_2025_(cropped).jpg) | Segolene Liger | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [Karunas](https://commons.wikimedia.org/wiki/File:Karunas.jpg) | my own work | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |

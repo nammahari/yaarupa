@@ -1,0 +1,67 @@
+name: Checks
+
+on:
+  pull_request:
+    paths:
+      - "public/decks/**"
+      - "scripts/**"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  decks:
+    name: Decks and photos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate deck files
+        run: node scripts/check-decks.js
+
+      # Only the names this branch adds are checked, so a pull request is not
+      # held up by gaps that already exist on main.
+      - name: Find new names
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          node scripts/changed-names.js "origin/$BASE_REF" > new-names.json
+          echo "count=$(node -e 'const n=require("./new-names.json");console.log(Object.values(n).flat().length)')" >> "$GITHUB_ENV"
+
+      - name: Check the new names have a freely licensed photo
+        if: github.event_name == 'pull_request' && env.count != '0'
+        run: |
+          set -o pipefail
+          node scripts/check-images.js new-names.json photo-report.json | tee photo-check.txt
+
+      - name: Explain what to do about missing photos
+        if: failure() || (github.event_name == 'pull_request' && env.count != '0')
+        run: |
+          {
+            echo "## Photo check"
+            echo
+            if [ -f photo-check.txt ]; then
+              echo '```'
+              cat photo-check.txt
+              echo '```'
+            fi
+            echo
+            echo "A name only ships if a **freely licensed** photo of that person exists"
+            echo "on Wikimedia Commons. If one of your names is listed as missing:"
+            echo
+            echo "- Check the spelling against the person's Wikipedia article title."
+            echo "- If the article exists but was not found, add the exact title to"
+            echo "  \`scripts/overrides.json\`."
+            echo "- If there is genuinely no free photo, the name cannot be used here."
+            echo "  Agency photos and Wikipedia's \"fair use\" images are not reusable."
+          } >> "$GITHUB_STEP_SUMMARY"
