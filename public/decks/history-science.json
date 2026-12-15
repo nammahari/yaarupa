@@ -1,0 +1,53 @@
+{
+  "id": "history-science",
+  "title": "History & science",
+  "region": "global",
+  "lang": "en",
+  "description": "Scientists, inventors, leaders and writers who shaped the world.",
+  "categories": {
+    "Scientists and inventors": [
+      "Albert Einstein",
+      "Isaac Newton",
+      "Marie Curie",
+      "Nikola Tesla",
+      "Thomas Edison",
+      "Charles Darwin",
+      "Galileo Galilei",
+      "Stephen Hawking",
+      "Ada Lovelace",
+      "Alan Turing",
+      "Leonardo da Vinci",
+      "Neil Armstrong",
+      "Yuri Gagarin",
+      "Kalpana Chawla"
+    ],
+    "Leaders and history": [
+      "Napoleon Bonaparte",
+      "Cleopatra",
+      "Julius Caesar",
+      "Abraham Lincoln",
+      "Nelson Mandela",
+      "Martin Luther King Jr.",
+      "Mother Teresa",
+      "Winston Churchill",
+      "Alexander the Great",
+      "Genghis Khan"
+    ],
+    "Writers": [
+      "William Shakespeare",
+      "J. K. Rowling",
+      "Leo Tolstoy",
+      "Mark Twain",
+      "Agatha Christie",
+      "Rabindranath Tagore"
+    ],
+    "Tech and business": [
+      "Steve Jobs",
+      "Bill Gates",
+      "Elon Musk",
+      "Mark Zuckerberg",
+      "Walt Disney",
+      "Jeff Bezos"
+    ]
+  }
+}

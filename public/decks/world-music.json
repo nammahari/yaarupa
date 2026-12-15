@@ -1,0 +1,35 @@
+{
+  "id": "world-music",
+  "title": "World music",
+  "region": "global",
+  "lang": "en",
+  "description": "Pop, rock and hip-hop icons.",
+  "categories": {
+    "Musicians": [
+      "Michael Jackson",
+      "Elvis Presley",
+      "Freddie Mercury",
+      "Madonna",
+      "Beyoncé",
+      "Taylor Swift",
+      "Ed Sheeran",
+      "Justin Bieber",
+      "Rihanna",
+      "Lady Gaga",
+      "Adele",
+      "Bob Marley",
+      "Eminem",
+      "Drake",
+      "Shakira",
+      "Bruno Mars",
+      "Billie Eilish",
+      "Ariana Grande",
+      "Elton John",
+      "David Bowie",
+      "Whitney Houston",
+      "Dua Lipa",
+      "The Weeknd",
+      "John Lennon"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "yaarupa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yaar Ivar - a free, open-source forehead guessing party game",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "check-images": "node scripts/check-images.js",
+    "fetch-images": "node scripts/fetch-images.js",
+    "validate": "node scripts/validate-people.js",
+    "upload-images": "bash scripts/upload-r2.sh",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

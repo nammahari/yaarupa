@@ -1,0 +1,39 @@
+{
+  "id": "south-indian-cinema",
+  "title": "South Indian cinema",
+  "region": "IN",
+  "lang": "en",
+  "description": "Telugu, Malayalam and Kannada stars.",
+  "categories": {
+    "Stars": [
+      "Prabhas",
+      "Mahesh Babu",
+      "Allu Arjun",
+      "Jr NTR",
+      "Ram Charan",
+      "Chiranjeevi",
+      "Pawan Kalyan",
+      "Nagarjuna",
+      "Venkatesh",
+      "Balakrishna",
+      "Vijay Deverakonda",
+      "Nani",
+      "Mohanlal",
+      "Mammootty",
+      "Dulquer Salmaan",
+      "Fahadh Faasil",
+      "Prithviraj Sukumaran",
+      "Nivin Pauly",
+      "Tovino Thomas",
+      "Yash",
+      "Puneeth Rajkumar",
+      "Sudeep",
+      "Rishab Shetty",
+      "Upendra",
+      "Rashmika Mandanna",
+      "Pooja Hegde",
+      "Aishwarya Rai",
+      "Manju Warrier"
+    ]
+  }
+}

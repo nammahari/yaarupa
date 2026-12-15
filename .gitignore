@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+.wrangler/
+
+# Photos are fetched from Wikimedia by scripts/fetch-images.js, not committed.
+# The index and credits files that describe them are committed.
+public/images/*
+!public/images/index.json

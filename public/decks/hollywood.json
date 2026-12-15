@@ -1,0 +1,48 @@
+{
+  "id": "hollywood",
+  "title": "Hollywood",
+  "region": "US",
+  "lang": "en",
+  "description": "Film stars and directors.",
+  "categories": {
+    "Actors": [
+      "Tom Cruise",
+      "Leonardo DiCaprio",
+      "Brad Pitt",
+      "Tom Hanks",
+      "Will Smith",
+      "Johnny Depp",
+      "Robert Downey Jr.",
+      "Keanu Reeves",
+      "Morgan Freeman",
+      "Denzel Washington",
+      "Dwayne Johnson",
+      "Jackie Chan",
+      "Arnold Schwarzenegger",
+      "Charlie Chaplin",
+      "Ryan Reynolds",
+      "Chris Hemsworth",
+      "Daniel Radcliffe"
+    ],
+    "Actresses": [
+      "Angelina Jolie",
+      "Meryl Streep",
+      "Scarlett Johansson",
+      "Jennifer Lawrence",
+      "Julia Roberts",
+      "Marilyn Monroe",
+      "Audrey Hepburn",
+      "Margot Robbie",
+      "Zendaya",
+      "Emma Watson"
+    ],
+    "Directors": [
+      "Christopher Nolan",
+      "Steven Spielberg",
+      "James Cameron",
+      "Quentin Tarantino",
+      "Martin Scorsese",
+      "Alfred Hitchcock"
+    ]
+  }
+}

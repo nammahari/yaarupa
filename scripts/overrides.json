@@ -1,0 +1,26 @@
+{
+  "_comment": "Names whose Wikipedia article cannot be found automatically. Maps a deck name to the exact article title. Add an entry when check-images.js reports a wrong or missing match.",
+
+  "Samantha": "Samantha Ruth Prabhu",
+  "Meena": "Meena (actress)",
+  "Vivek": "Vivek (actor)",
+  "Hari": "Hari (director)",
+  "Ameer": "Ameer Sultan",
+  "Balakrishna": "Nandamuri Balakrishna",
+  "Sujatha": "Sujatha Rangarajan",
+  "Vaali": "Vaali (poet)",
+  "Upendra": "Upendra (actor)",
+  "Duraimurugan": "Duraimurugan",
+  "P. T. Usha": "P. T. Usha",
+  "Karthik (singer)": "Karthik (singer)",
+  "Irfan": "Irfan (YouTuber)",
+
+  "Yash": "Yash (actor)",
+  "Venkatesh": "Venkatesh (actor)",
+  "Rajkumar": "Rajkumar (Kannada actor)",
+  "Pankaj Advani": "Pankaj Advani (billiards player)",
+  "Charlie": "Charlie (Tamil actor)",
+  "Dhee": "Dhee (singer)",
+  "Gopinath": "Gopinath (presenter)",
+  "Venkatesh Bhat": "Venkatesh Bhat"
+}

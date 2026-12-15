@@ -1,0 +1,65 @@
+{
+  "id": "bollywood",
+  "title": "Bollywood",
+  "region": "IN",
+  "lang": "hi",
+  "description": "Hindi film actors, directors and singers.",
+  "categories": {
+    "Actors": [
+      "Shah Rukh Khan",
+      "Amitabh Bachchan",
+      "Salman Khan",
+      "Aamir Khan",
+      "Hrithik Roshan",
+      "Ranbir Kapoor",
+      "Ranveer Singh",
+      "Akshay Kumar",
+      "Ajay Devgn",
+      "Shahid Kapoor",
+      "Vicky Kaushal",
+      "Ayushmann Khurrana",
+      "Nawazuddin Siddiqui",
+      "Pankaj Tripathi",
+      "Kartik Aaryan",
+      "Dilip Kumar",
+      "Raj Kapoor",
+      "Dev Anand",
+      "Rajesh Khanna"
+    ],
+    "Actresses": [
+      "Deepika Padukone",
+      "Priyanka Chopra",
+      "Alia Bhatt",
+      "Katrina Kaif",
+      "Kareena Kapoor",
+      "Madhuri Dixit",
+      "Kajol",
+      "Rekha",
+      "Anushka Sharma",
+      "Vidya Balan",
+      "Kangana Ranaut",
+      "Madhubala"
+    ],
+    "Directors": [
+      "Karan Johar",
+      "Sanjay Leela Bhansali",
+      "Rajkumar Hirani",
+      "Anurag Kashyap",
+      "Rohit Shetty",
+      "Zoya Akhtar",
+      "Yash Chopra"
+    ],
+    "Singers": [
+      "Lata Mangeshkar",
+      "Kishore Kumar",
+      "Mohammed Rafi",
+      "Asha Bhosle",
+      "Arijit Singh",
+      "Sonu Nigam",
+      "Diljit Dosanjh",
+      "Badshah",
+      "Udit Narayan",
+      "Alka Yagnik"
+    ]
+  }
+}
