@@ -13,5 +13,9 @@
   // SQLite-backed, which is what the free plan allows.
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
   "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "yaarupa-images" }],
+  "routes": [
+    { "pattern": "yaarupa.com", "custom_domain": true },
+    { "pattern": "www.yaarupa.com", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }

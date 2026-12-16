@@ -44,7 +44,7 @@ export default {
       const object = await env.IMAGES.get(key);
       if (!object) return new Response("not found", { status: 404 });
 
-      const res = new Response(object.body, {
+      const res = new Response(await object.arrayBuffer(), {
         headers: {
           "content-type": object.httpMetadata?.contentType || "image/jpeg",
           "cache-control": "public, max-age=31536000, immutable",
